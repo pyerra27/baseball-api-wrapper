@@ -74,7 +74,7 @@ def get_teams(
             * ``"B"`` – all franchises regardless of status
 
         client:
-            Optional pre-configured :class:`~mlb_statsapi.client.MLBStatsClient`
+            Optional pre-configured :class:`~baseball_api_wrapper.client.MLBStatsClient`
             instance.  If omitted, a default client pointing at the official
             production endpoint is created and used for the single call.
 
@@ -83,7 +83,7 @@ def get_teams(
         Returns an empty list if the API response contains no teams.
 
     Raises:
-        mlb_statsapi.client.MLBStatsAPIError:
+        baseball_api_wrapper.client.MLBStatsAPIError:
             If the API returns a non-2xx HTTP status code.
         requests.RequestException:
             On network-level failures (timeouts, DNS errors, etc.).
@@ -92,7 +92,7 @@ def get_teams(
 
     Example::
 
-        from mlb_statsapi.teams import get_teams
+        from baseball_api_wrapper import get_teams
 
         # All 30 MLB teams for the 2024 season
         teams = get_teams(2024)

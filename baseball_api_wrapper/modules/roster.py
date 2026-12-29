@@ -75,7 +75,7 @@ def get_roster(
     Args:
         team_id:
             Unique team identifier, e.g. ``147`` for the New York Yankees.
-            Team IDs can be retrieved via :func:`~mlb_statsapi.teams.get_teams`.
+            Team IDs can be retrieved via :func:`~baseball_api_wrapper.modules.teams.get_teams`.
         season:
             The MLB season year, e.g. ``2024`` or ``"2024"``.
         roster_type:
@@ -87,7 +87,7 @@ def get_roster(
             the roster is returned as it stood on that date.  Useful with
             ``roster_type=RosterType.GAMEDAY``.
         client:
-            Optional pre-configured :class:`~mlb_statsapi.client.MLBStatsClient`
+            Optional pre-configured :class:`~baseball_api_wrapper.client.MLBStatsClient`
             instance.  If omitted, a default client pointing at the official
             production endpoint is created and used for the single call.
 
@@ -96,7 +96,7 @@ def get_roster(
         Returns an empty list if the API response contains no roster entries.
 
     Raises:
-        mlb_statsapi.client.MLBStatsAPIError:
+        baseball_api_wrapper.client.MLBStatsAPIError:
             If the API returns a non-2xx HTTP status code (e.g. 404 for an
             unknown team ID).
         requests.RequestException:
@@ -106,7 +106,7 @@ def get_roster(
 
     Example::
 
-        from mlb_statsapi.roster import get_roster, RosterType
+        from baseball_api_wrapper import RosterType, get_roster
 
         # Active 26-man roster for the 2024 Yankees
         roster = get_roster(147, 2024)
