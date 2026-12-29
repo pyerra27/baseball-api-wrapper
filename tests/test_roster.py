@@ -43,9 +43,9 @@ def _make_player(player_id: int, full_name: str, jersey: str = "00") -> dict:
 
 
 MOCK_ROSTER = [
-    _make_player(592450, "Gerrit Cole", "45"),
-    _make_player(547989, "Aaron Judge", "99"),
-    _make_player(641313, "Juan Soto", "22"),
+    _make_player(543037, "Gerrit Cole", "45"),
+    _make_player(592450, "Aaron Judge", "99"),
+    _make_player(665742, "Juan Soto", "22"),
 ]
 
 MOCK_API_RESPONSE = {

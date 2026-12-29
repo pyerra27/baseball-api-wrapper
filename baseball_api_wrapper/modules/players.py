@@ -79,7 +79,7 @@ def get_player_info(
 
     Args:
         player_id:
-            The player's unique MLB identifier, e.g. ``660271`` for Juan Soto.
+            The player's unique MLB identifier, e.g. ``665742`` for Juan Soto.
         client:
             Optional pre-configured :class:`~baseball_api_wrapper.client.MLBStatsClient`.
             If omitted, a default client is created for the single call.
@@ -88,7 +88,7 @@ def get_player_info(
         A dict of player attributes as returned by the MLB Stats API.
 
     Raises:
-        mlb_statsapi.client.MLBStatsAPIError:
+        baseball_api_wrapper.client.MLBStatsAPIError:
             If the API returns a non-2xx HTTP status code.
         requests.RequestException:
             On network-level failures.
@@ -141,17 +141,17 @@ def get_player_stats(
         available for this player/season/group combination.
 
     Raises:
-        mlb_statsapi.client.MLBStatsAPIError:
+        baseball_api_wrapper.client.MLBStatsAPIError:
             If the API returns a non-2xx HTTP status code.
         requests.RequestException:
             On network-level failures.
 
     Example::
 
-        from baseball_api_wrapper.modules.players import get_player_stats
+        from baseball_api_wrapper import get_player_stats
 
         # Juan Soto's 2024 hitting stats
-        stats = get_player_stats(660271, 2024, group="hitting")
+        stats = get_player_stats(665742, 2024, group="hitting")
         if stats:
             print(stats["avg"], stats["homeRuns"], stats["rbi"])
     """

@@ -32,7 +32,7 @@ from baseball_api_wrapper.modules.players import (
 # ---------------------------------------------------------------------------
 
 MOCK_PLAYER = {
-    "id": 660271,
+    "id": 665742,
     "fullName": "Juan Soto",
     "primaryPosition": {
         "code": "9",
@@ -170,23 +170,23 @@ class TestGetPlayerInfo(unittest.TestCase):
     def test_returns_player_dict(self):
         """get_player_info should return the first element from 'people'."""
         client = _mock_client(MOCK_PLAYER_INFO_RESPONSE)
-        result = get_player_info(660271, client=client)
-        self.assertEqual(result["id"], 660271)
+        result = get_player_info(665742, client=client)
+        self.assertEqual(result["id"], 665742)
         self.assertEqual(result["fullName"], "Juan Soto")
 
     def test_returns_primary_position(self):
         """Returned dict should include the primaryPosition nested object."""
         client = _mock_client(MOCK_PLAYER_INFO_RESPONSE)
-        result = get_player_info(660271, client=client)
+        result = get_player_info(665742, client=client)
         self.assertIn("primaryPosition", result)
         self.assertEqual(result["primaryPosition"]["type"], "Outfielder")
 
     def test_correct_path_called(self):
         """The URL path should include the player_id."""
         client = _mock_client(MOCK_PLAYER_INFO_RESPONSE)
-        get_player_info(660271, client=client)
+        get_player_info(665742, client=client)
         path_called = client.get.call_args[0][0]
-        self.assertIn("660271", path_called)
+        self.assertIn("665742", path_called)
 
     def test_raises_key_error_when_no_people(self):
         """KeyError should be raised when the API returns an empty people list."""
@@ -213,9 +213,9 @@ class TestGetPlayerInfo(unittest.TestCase):
             mc_instance = MagicMock()
             mc_instance.get.return_value = MOCK_PLAYER_INFO_RESPONSE
             MockClient.return_value = mc_instance
-            result = get_player_info(660271)
+            result = get_player_info(665742)
             MockClient.assert_called_once()
-            self.assertEqual(result["id"], 660271)
+            self.assertEqual(result["id"], 665742)
 
 
 # ---------------------------------------------------------------------------
@@ -227,7 +227,7 @@ class TestGetPlayerStats(unittest.TestCase):
     def test_returns_stat_dict_from_first_split(self):
         """get_player_stats should return the stat dict from the first split."""
         client = _mock_client(MOCK_STATS_RESPONSE)
-        result = get_player_stats(660271, 2024, client=client)
+        result = get_player_stats(665742, 2024, client=client)
         self.assertIsNotNone(result)
         self.assertEqual(result["homeRuns"], 41)
         self.assertEqual(result["avg"], ".281")
@@ -235,49 +235,49 @@ class TestGetPlayerStats(unittest.TestCase):
     def test_returns_none_when_no_splits(self):
         """None should be returned when the stat block has an empty splits list."""
         client = _mock_client(MOCK_NO_SPLITS_RESPONSE)
-        result = get_player_stats(660271, 2024, client=client)
+        result = get_player_stats(665742, 2024, client=client)
         self.assertIsNone(result)
 
     def test_returns_none_when_stats_list_empty(self):
         """None should be returned when the API returns no stat blocks."""
         client = _mock_client(MOCK_EMPTY_STATS_RESPONSE)
-        result = get_player_stats(660271, 2024, client=client)
+        result = get_player_stats(665742, 2024, client=client)
         self.assertIsNone(result)
 
     def test_season_forwarded_as_string(self):
         """Season should be coerced to a string in query params."""
         client = _mock_client(MOCK_STATS_RESPONSE)
-        get_player_stats(660271, 2024, client=client)
+        get_player_stats(665742, 2024, client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["season"], "2024")
 
     def test_stats_type_param_is_season(self):
         """The 'stats' query param should always be 'season'."""
         client = _mock_client(MOCK_STATS_RESPONSE)
-        get_player_stats(660271, 2024, client=client)
+        get_player_stats(665742, 2024, client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["stats"], "season")
 
     def test_default_group_is_hitting(self):
         """The default group param should be 'hitting'."""
         client = _mock_client(MOCK_STATS_RESPONSE)
-        get_player_stats(660271, 2024, client=client)
+        get_player_stats(665742, 2024, client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["group"], "hitting")
 
     def test_custom_group_forwarded(self):
         """A custom group value should be forwarded as-is."""
         client = _mock_client(MOCK_STATS_RESPONSE)
-        get_player_stats(660271, 2024, group="pitching", client=client)
+        get_player_stats(665742, 2024, group="pitching", client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["group"], "pitching")
 
     def test_correct_path_called(self):
         """The URL path should include the player_id."""
         client = _mock_client(MOCK_STATS_RESPONSE)
-        get_player_stats(660271, 2024, client=client)
+        get_player_stats(665742, 2024, client=client)
         path_called = client.get.call_args[0][0]
-        self.assertIn("660271", path_called)
+        self.assertIn("665742", path_called)
 
     def test_api_error_propagates(self):
         """MLBStatsAPIError from the client should propagate to the caller."""
@@ -292,7 +292,7 @@ class TestGetPlayerStats(unittest.TestCase):
             mc_instance = MagicMock()
             mc_instance.get.return_value = MOCK_STATS_RESPONSE
             MockClient.return_value = mc_instance
-            result = get_player_stats(660271, 2024)
+            result = get_player_stats(665742, 2024)
             MockClient.assert_called_once()
             self.assertIsNotNone(result)
 
@@ -306,7 +306,7 @@ class TestGetPlayerCareerSplits(unittest.TestCase):
     def test_returns_all_splits(self):
         """All splits from the first non-empty stat block should be returned."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        result = get_player_career_splits(660271, client=client)
+        result = get_player_career_splits(665742, client=client)
         self.assertEqual(len(result), 2)
         self.assertEqual(result[0]["season"], "2023")
         self.assertEqual(result[1]["season"], "2024")
@@ -314,7 +314,7 @@ class TestGetPlayerCareerSplits(unittest.TestCase):
     def test_each_split_contains_team_and_stat(self):
         """Each split should include 'team' and 'stat' keys."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        result = get_player_career_splits(660271, client=client)
+        result = get_player_career_splits(665742, client=client)
         for split in result:
             self.assertIn("team", split)
             self.assertIn("stat", split)
@@ -322,49 +322,49 @@ class TestGetPlayerCareerSplits(unittest.TestCase):
     def test_returns_empty_list_when_no_splits(self):
         """An empty list should be returned when splits is empty."""
         client = _mock_client(MOCK_CAREER_EMPTY_RESPONSE)
-        result = get_player_career_splits(660271, client=client)
+        result = get_player_career_splits(665742, client=client)
         self.assertEqual(result, [])
 
     def test_returns_empty_list_when_stats_missing(self):
         """An empty list should be returned when stats key is absent."""
         client = _mock_client({})
-        result = get_player_career_splits(660271, client=client)
+        result = get_player_career_splits(665742, client=client)
         self.assertEqual(result, [])
 
     def test_stats_type_param_is_year_by_year(self):
         """The 'stats' query param should be 'yearByYear'."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        get_player_career_splits(660271, client=client)
+        get_player_career_splits(665742, client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["stats"], "yearByYear")
 
     def test_hydrate_team_param_included(self):
         """The 'hydrate' param should request full team info including abbreviation."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        get_player_career_splits(660271, client=client)
+        get_player_career_splits(665742, client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["hydrate"], "team")
 
     def test_default_group_is_hitting(self):
         """The default group param should be 'hitting'."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        get_player_career_splits(660271, client=client)
+        get_player_career_splits(665742, client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["group"], "hitting")
 
     def test_custom_group_forwarded(self):
         """A custom group value should be forwarded as-is."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        get_player_career_splits(660271, group="pitching", client=client)
+        get_player_career_splits(665742, group="pitching", client=client)
         _, kwargs = client.get.call_args
         self.assertEqual(kwargs["params"]["group"], "pitching")
 
     def test_correct_path_called(self):
         """The URL path should include the player_id."""
         client = _mock_client(MOCK_CAREER_RESPONSE)
-        get_player_career_splits(660271, client=client)
+        get_player_career_splits(665742, client=client)
         path_called = client.get.call_args[0][0]
-        self.assertIn("660271", path_called)
+        self.assertIn("665742", path_called)
 
     def test_api_error_propagates(self):
         """MLBStatsAPIError from the client should propagate to the caller."""
@@ -379,7 +379,7 @@ class TestGetPlayerCareerSplits(unittest.TestCase):
             mc_instance = MagicMock()
             mc_instance.get.return_value = MOCK_CAREER_RESPONSE
             MockClient.return_value = mc_instance
-            result = get_player_career_splits(660271)
+            result = get_player_career_splits(665742)
             MockClient.assert_called_once()
             self.assertEqual(len(result), 2)
 
