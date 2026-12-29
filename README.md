@@ -62,9 +62,14 @@ baseball_api_wrapper/          # Installable package
     modules/
         teams.py       # get_teams()
         roster.py      # get_roster()
+        players.py     # get_player_info(), get_player_stats(),
+                       # get_player_career_splits(), search_players()
+        games.py       # get_schedule(), get_boxscore(), get_game_by_pk()
 tests/                 # pytest test suite
     test_teams.py
     test_roster.py
+    test_players.py
+    test_games.py
 pyproject.toml         # Build & dependency config
 ```
 
@@ -77,9 +82,13 @@ pytest --cov=baseball_api_wrapper     # Run with coverage report
 
 ## Error Handling
 
-Network or API errors raise `MLBStatsAPIError`:
+`MLBStatsClient.get()` raises `MLBStatsAPIError` for HTTP errors (4xx and 5xx).
+Network failures such as timeouts and connection errors propagate as
+`requests.RequestException` subclasses:
 
 ```python
+import requests
+
 from baseball_api_wrapper import MLBStatsClient, MLBStatsAPIError
 
 try:
@@ -87,6 +96,8 @@ try:
         data = client.get("/api/v1/teams/99999")  # Non-existent team
 except MLBStatsAPIError as e:
     print(f"API error {e.status_code}: {e.message}")
+except requests.RequestException as e:
+    print(f"Request failed: {e}")
 ```
 
 ## License
